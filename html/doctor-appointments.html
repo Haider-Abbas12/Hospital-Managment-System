@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedCore HMS — Doctor Appointments</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/doctor-appointments.css" />
+  </head>
+  <body>
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text">Med<span>Core</span></div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar">S</div>
+        <div class="user-name">Dr. Sara Khan</div>
+        <div class="user-role">Doctor · ID #DOC-014</div>
+        <div class="user-dept">🏥 Cardiology Department</div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Main</div>
+        <a href="doctor-dashboard.html"
+          ><span class="nav-icon">📊</span> Dashboard</a
+        >
+        <a href="doctor-appointments.html" class="active"
+          ><span class="nav-icon">📅</span> Appointments</a
+        >
+        <a href="#"><span class="nav-icon">🛏️</span> Admissions</a>
+        <div class="nav-section">Clinical</div>
+        <a href="#"><span class="nav-icon">💊</span> Issue Prescription</a>
+        <a href="#"><span class="nav-icon">📋</span> Medical Records</a>
+        <a href="#"><span class="nav-icon">🚪</span> Discharge Patient</a>
+        <div class="nav-section">Account</div>
+        <a href="#"><span class="nav-icon">👤</span> My Profile</a>
+      </nav>
+      <div class="sidebar-footer"><a href="index.html">⬅ Sign Out</a></div>
+    </div>
+
+    <div class="main">
+      <div class="page-header">
+        <div>
+          <h1>Appointment Management</h1>
+          <p>View, manage, and update all your patient appointments.</p>
+        </div>
+      </div>
+
+      <!-- DATE NAV -->
+      <div class="date-nav">
+        <button onclick="changeDate(-1)">◀</button>
+        <div class="date-display" id="dateDisplay">Saturday, May 16, 2026</div>
+        <button onclick="changeDate(1)">▶</button>
+        <div class="date-tabs">
+          <button class="date-tab active">Today</button>
+          <button
+            class="date-tab"
+            onclick="
+              this.parentElement
+                .querySelectorAll('.date-tab')
+                .forEach((b) => b.classList.remove('active'));
+              this.classList.add('active');
+            "
+          >
+            Week
+          </button>
+          <button
+            class="date-tab"
+            onclick="
+              this.parentElement
+                .querySelectorAll('.date-tab')
+                .forEach((b) => b.classList.remove('active'));
+              this.classList.add('active');
+            "
+          >
+            Month
+          </button>
+        </div>
+      </div>
+
+      <!-- FILTERS -->
+      <div class="filters-bar">
+        <button class="filter-btn active" onclick="setFilter('all', this)">
+          All (8)
+        </button>
+        <button class="filter-btn" onclick="setFilter('waiting', this)">
+          Waiting (3)
+        </button>
+        <button class="filter-btn" onclick="setFilter('completed', this)">
+          Completed (3)
+        </button>
+        <button class="filter-btn" onclick="setFilter('cancelled', this)">
+          Cancelled (2)
+        </button>
+        <div class="search">
+          <input type="text" placeholder="🔍  Search patient…" />
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="appt-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Patient</th>
+              <th>Time</th>
+              <th>Reason</th>
+              <th>Blood Group</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="apptBody">
+            <tr data-status="completed">
+              <td style="color: var(--muted); font-size: 12px">#1</td>
+              <td>
+                <div class="patient-cell">
+                  <div class="p-avatar-sm">H</div>
+                  <div>
+                    <strong>Haider Abbas</strong><br /><small
+                      style="color: var(--muted)"
+                      >PAT-027 · Male, 24</small
+                    >
+                  </div>
+                </div>
+              </td>
+              <td><strong>9:00 AM</strong></td>
+              <td>Routine checkup</td>
+              <td>A+</td>
+              <td><span class="badge badge-green">Completed</span></td>
+              <td>
+                <div class="action-group">
+                  <button
+                    class="btn-sm"
+                    onclick="
+                      openModal(
+                        'Haider Abbas',
+                        '9:00 AM',
+                        'Routine checkup',
+                        'Completed',
+                      )
+                    "
+                  >
+                    Notes</button
+                  ><button class="btn-sm" onclick="alert('Prescription added')">
+                    Prescribe
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr data-status="completed">
+              <td style="color: var(--muted); font-size: 12px">#2</td>
+              <td>
+                <div class="patient-cell">
+                  <div class="p-avatar-sm">Z</div>
+                  <div>
+                    <strong>Zainab Mir</strong><br /><small
+                      style="color: var(--muted)"
+                      >PAT-031 · Female, 45</small
+                    >
+                  </div>
+                </div>
+              </td>
+              <td><strong>9:30 AM</strong></td>
+              <td>Chest pain</td>
+              <td>B-</td>
+              <td><span class="badge badge-green">Completed</span></td>
+              <td>
+                <div class="action-group">
+                  <button
+                    class="btn-sm"
+                    onclick="
+                      openModal(
+                        'Zainab Mir',
+                        '9:30 AM',
+                        'Chest pain',
+                        'Completed',
+                      )
+                    "
+                  >
+                    Notes</button
+                  ><button class="btn-sm">Prescribe</button>
+                </div>
+              </td>
+            </tr>
+            <tr data-status="completed">
+              <td style="color: var(--muted); font-size: 12px">#3</td>
+              <td>
+                <div class="patient-cell">
+                  <div class="p-avatar-sm">A</div>
+                  <div>
+                    <strong>Ali Hassan</strong><br /><small
+                      style="color: var(--muted)"
+                      >PAT-018 · Male, 60</small
+                    >
+                  </div>
+                </div>
+              </td>
+              <td><strong>10:00 AM</strong></td>
+              <td>BP follow-up</td>
+              <td>O+</td>
+              <td><span class="badge badge-green">Completed</span></td>
+              <td>
+                <div class="action-group">
+                  <button class="btn-sm">Notes</button
+                  ><button class="btn-sm">Prescribe</button>
+                </div>
+              </td>
+            </tr>
+            <tr data-status="waiting" style="background: #fffbeb">
+              <td style="color: var(--muted); font-size: 12px">#4</td>
+              <td>
+                <div class="patient-cell">
+                  <div class="p-avatar-sm" style="background: var(--orange)">
+                    S
+                  </div>
+                  <div>
+                    <strong>Sana Tariq</strong><br /><small
+                      style="color: var(--muted)"
+                      >PAT-052 · Female, 38</small
+                    >
+                  </div>
+                </div>
+              </td>
+              <td><strong>10:30 AM</strong></td>
+              <td>ECG review</td>
+              <td>AB+</td>
+              <td><span class="badge badge-orange">Waiting</span></td>
+              <td>
+                <div class="action-group">
+                  <button class="btn-sm primary" onclick="markDone(this)">
+                    ✓ Start</button
+                  ><button class="btn-sm danger">Cancel</button>
+                </div>
+              </td>
+            </tr>
+            <tr data-status="waiting">
+              <td style="color: var(--muted); font-size: 12px">#5</td>
+              <td>
+                <div class="patient-cell">
+                  <div class="p-avatar-sm">B</div>
+                  <div>
+                    <strong>Bilal Awan</strong><br /><small
+                      style="color: var(--muted)"
+                      >PAT-063 · Male, 52</small
+                    >
+                  </div>
+                </div>
+              </td>
+              <td><strong>11:00 AM</strong></td>
+              <td>Cholesterol report</td>
+              <td>A-</td>
+              <td><span class="badge badge-orange">Waiting</span></td>
+              <td>
+                <div class="action-group">
+                  <button class="btn-sm primary" onclick="markDone(this)">
+                    ✓ Start</button
+                  ><button class="btn-sm danger">Cancel</button>
+                </div>
+              </td>
+            </tr>
+            <tr data-status="waiting">
+              <td style="color: var(--muted); font-size: 12px">#6</td>
+              <td>
+                <div class="patient-cell">
+                  <div class="p-avatar-sm">F</div>
+                  <div>
+                    <strong>Fatima Sheikh</strong><br /><small
+                      style="color: var(--muted)"
+                      >PAT-071 · Female, 29</small
+                    >
+                  </div>
+                </div>
+              </td>
+              <td><strong>2:00 PM</strong></td>
+              <td>Palpitations</td>
+              <td>O-</td>
+              <td><span class="badge badge-orange">Waiting</span></td>
+              <td>
+                <div class="action-group">
+                  <button class="btn-sm primary" onclick="markDone(this)">
+                    ✓ Start</button
+                  ><button class="btn-sm danger">Cancel</button>
+                </div>
+              </td>
+            </tr>
+            <tr data-status="cancelled">
+              <td style="color: var(--muted); font-size: 12px">#7</td>
+              <td>
+                <div class="patient-cell">
+                  <div class="p-avatar-sm" style="background: #94a3b8">U</div>
+                  <div>
+                    <strong>Usman Raza</strong><br /><small
+                      style="color: var(--muted)"
+                      >PAT-041 · Male, 35</small
+                    >
+                  </div>
+                </div>
+              </td>
+              <td><strong>3:00 PM</strong></td>
+              <td>General consult</td>
+              <td>B+</td>
+              <td><span class="badge badge-red">Cancelled</span></td>
+              <td>
+                <div class="action-group">
+                  <button class="btn-sm">Reschedule</button>
+                </div>
+              </td>
+            </tr>
+            <tr data-status="cancelled">
+              <td style="color: var(--muted); font-size: 12px">#8</td>
+              <td>
+                <div class="patient-cell">
+                  <div class="p-avatar-sm" style="background: #94a3b8">I</div>
+                  <div>
+                    <strong>Iqra Malik</strong><br /><small
+                      style="color: var(--muted)"
+                      >PAT-089 · Female, 22</small
+                    >
+                  </div>
+                </div>
+              </td>
+              <td><strong>4:00 PM</strong></td>
+              <td>Shortness of breath</td>
+              <td>AB-</td>
+              <td><span class="badge badge-red">Cancelled</span></td>
+              <td>
+                <div class="action-group">
+                  <button class="btn-sm">Reschedule</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- NOTES MODAL -->
+    <div class="modal-overlay" id="modal">
+      <div class="modal">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-title">Appointment Notes</div>
+        <div class="modal-sub" id="modalSub">
+          Patient details & diagnosis notes
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <label>Patient</label><span id="mPatient">—</span>
+          </div>
+          <div class="detail-item">
+            <label>Time</label><span id="mTime">—</span>
+          </div>
+          <div class="detail-item">
+            <label>Reason</label><span id="mReason">—</span>
+          </div>
+          <div class="detail-item">
+            <label>Status</label><span id="mStatus">—</span>
+          </div>
+        </div>
+        <label
+          style="
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--muted);
+            display: block;
+            margin-bottom: 8px;
+          "
+          >Diagnosis Notes</label
+        >
+        <textarea
+          class="notes-area"
+          placeholder="Enter diagnosis, observations, treatment plan…"
+        ></textarea>
+        <div class="modal-actions">
+          <button class="btn-modal btn-modal-outline" onclick="closeModal()">
+            Close
+          </button>
+          <button
+            class="btn-modal btn-modal-primary"
+            onclick="
+              alert('Notes saved!');
+              closeModal();
+            "
+          >
+            Save Notes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentDate = new Date("2026-05-16");
+      function changeDate(dir) {
+        currentDate.setDate(currentDate.getDate() + dir);
+        const opts = {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        };
+        document.getElementById("dateDisplay").textContent =
+          currentDate.toLocaleDateString("en-US", opts);
+      }
+      function setFilter(status, btn) {
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll("#apptBody tr").forEach((r) => {
+          r.style.display =
+            status === "all" || r.dataset.status === status ? "" : "none";
+        });
+      }
+      function markDone(btn) {
+        const row = btn.closest("tr");
+        row.querySelector(".badge").className = "badge badge-green";
+        row.querySelector(".badge").textContent = "Completed";
+        row.dataset.status = "completed";
+        btn.closest(".action-group").innerHTML =
+          '<button class="btn-sm">Notes</button><button class="btn-sm">Prescribe</button>';
+        row.style.background = "";
+      }
+      function openModal(patient, time, reason, status) {
+        document.getElementById("mPatient").textContent = patient;
+        document.getElementById("mTime").textContent = time;
+        document.getElementById("mReason").textContent = reason;
+        document.getElementById("mStatus").textContent = status;
+        document.getElementById("modal").classList.add("open");
+      }
+      function closeModal() {
+        document.getElementById("modal").classList.remove("open");
+      }
+      document.getElementById("modal").addEventListener("click", function (e) {
+        if (e.target === this) closeModal();
+      });
+    </script>
+  </body>
+</html>

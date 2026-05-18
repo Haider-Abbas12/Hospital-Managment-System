@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedCore HMS — Patient Registration</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/patient-register.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo-icon">🏥</div>
+      <div class="logo-text">Med<span>Core</span> HMS</div>
+    </header>
+
+    <div class="page-wrap">
+      <h1 class="page-title">Patient Registration</h1>
+      <p class="page-sub">
+        Create your account to book appointments and manage your health records.
+      </p>
+
+      <div class="card">
+        <div class="section-label">Personal Information</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>First Name</label><input type="text" placeholder="Haider" />
+          </div>
+          <div class="field">
+            <label>Last Name</label><input type="text" placeholder="Abbas" />
+          </div>
+          <div class="field">
+            <label>Date of Birth</label><input type="date" />
+          </div>
+          <div class="field">
+            <label>Gender</label>
+            <select>
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Blood Group</label>
+            <select>
+              <option value="">Select</option>
+              <option>A+</option>
+              <option>A-</option>
+              <option>B+</option>
+              <option>B-</option>
+              <option>O+</option>
+              <option>O-</option>
+              <option>AB+</option>
+              <option>AB-</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Phone Number</label
+            ><input type="tel" placeholder="+92 300 0000000" />
+          </div>
+          <div class="field full">
+            <label>Address</label
+            ><textarea placeholder="House #, Street, City, Province"></textarea>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+        <div class="section-label">Account Credentials</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Email Address</label
+            ><input type="email" placeholder="patient@email.com" />
+          </div>
+          <div class="field">
+            <label>CNIC / ID Number</label
+            ><input type="text" placeholder="35202-XXXXXXX-X" />
+          </div>
+          <div class="field">
+            <label>Password</label
+            ><input type="password" placeholder="Min 8 characters" />
+          </div>
+          <div class="field">
+            <label>Confirm Password</label
+            ><input type="password" placeholder="Repeat password" />
+          </div>
+        </div>
+
+        <div class="btn-wrap">
+          <a href="index.html" class="btn-secondary">← Back</a>
+          <button
+            class="btn-primary"
+            onclick="window.location.href = 'patient-dashboard.html'"
+          >
+            Register Account →
+          </button>
+        </div>
+      </div>
+      <div class="login-link">
+        Already registered? <a href="index.html">Sign in here</a>
+      </div>
+    </div>
+  </body>
+</html>

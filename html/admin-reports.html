@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedCore HMS — Analytics & Reports</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="../css/admin-reports.css" />
+  </head>
+  <body>
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text">Med<span>Core</span></div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar">A</div>
+        <div class="user-name">Admin — Mahrukh S.</div>
+        <div class="user-badge">🛡️ Super Admin</div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Overview</div>
+        <a href="admin-dashboard.html"
+          ><span class="nav-icon">📊</span> Dashboard</a
+        >
+        <a href="admin-reports.html" class="active"
+          ><span class="nav-icon">📈</span> Analytics & Reports</a
+        >
+        <div class="nav-section">Management</div>
+        <a href="#"><span class="nav-icon">🧑‍⚕️</span> Patients</a>
+        <a href="#"><span class="nav-icon">👨‍⚕️</span> Doctors</a>
+        <a href="#"><span class="nav-icon">🏢</span> Departments</a>
+        <a href="#"><span class="nav-icon">🛏️</span> Rooms</a>
+        <a href="#"><span class="nav-icon">📅</span> Appointments</a>
+        <div class="nav-section">Finance</div>
+        <a href="#"><span class="nav-icon">🧾</span> Billing</a>
+        <a href="#"><span class="nav-icon">💳</span> Payments</a>
+        <div class="nav-section">System</div>
+        <a href="#"><span class="nav-icon">⚙️</span> Settings</a>
+      </nav>
+      <div class="sidebar-footer"><a href="index.html">⬅ Sign Out</a></div>
+    </div>
+
+    <div class="main">
+      <div class="page-header">
+        <div>
+          <h1>Analytics & Reports 📈</h1>
+          <p>Hospital performance, revenue, and operational metrics.</p>
+        </div>
+        <div class="header-actions">
+          <button
+            class="btn btn-outline"
+            onclick="alert('Generating PDF report…')"
+          >
+            ⬇ Export PDF
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="
+              alert('Running stored procedure: monthly_revenue_report()')
+            "
+          >
+            ▶ Run SP Report
+          </button>
+        </div>
+      </div>
+
+      <!-- PERIOD SELECTOR -->
+      <div class="period-bar">
+        <span class="period-label">Period:</span>
+        <div class="period-btns">
+          <button class="p-btn" onclick="setPeriod(this)">Today</button>
+          <button class="p-btn" onclick="setPeriod(this)">Week</button>
+          <button class="p-btn active" onclick="setPeriod(this)">Month</button>
+          <button class="p-btn" onclick="setPeriod(this)">Quarter</button>
+          <button class="p-btn" onclick="setPeriod(this)">Year</button>
+        </div>
+        <select>
+          <option>May 2026</option>
+          <option>April 2026</option>
+          <option>March 2026</option>
+        </select>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="kpi-row">
+        <div class="kpi-card c1">
+          <div class="kpi-label">Total Revenue</div>
+          <div class="kpi-num">Rs 2.4M</div>
+          <div class="kpi-sub">Across all departments</div>
+          <div class="kpi-change kpi-up">↑ 12.4% vs April</div>
+        </div>
+        <div class="kpi-card c2">
+          <div class="kpi-label">Total Appointments</div>
+          <div class="kpi-num">333</div>
+          <div class="kpi-sub">214 completed, 87 scheduled</div>
+          <div class="kpi-change kpi-up">↑ 8.2% vs April</div>
+        </div>
+        <div class="kpi-card c3">
+          <div class="kpi-label">Avg. Consultation Fee</div>
+          <div class="kpi-num">Rs 2,150</div>
+          <div class="kpi-sub">Per appointment this month</div>
+          <div class="kpi-change kpi-up">↑ 3.1%</div>
+        </div>
+        <div class="kpi-card c4">
+          <div class="kpi-label">Room Occupancy Rate</div>
+          <div class="kpi-num">78%</div>
+          <div class="kpi-sub">47 of 60 rooms occupied</div>
+          <div class="kpi-change kpi-down">↓ 4% from last month</div>
+        </div>
+      </div>
+
+      <!-- REVENUE TREND + DONUT -->
+      <div class="chart-row">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Revenue Trend — 2026 (PKR '000s)</div>
+            <span style="font-size: 12px; color: var(--muted)"
+              >Stored Procedure Output</span
+            >
+          </div>
+          <canvas id="trendChart" height="110"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Revenue by Dept.</div>
+          </div>
+          <canvas id="deptDonut" height="180"></canvas>
+        </div>
+      </div>
+
+      <!-- DEPT TABLE + PATIENT GROWTH -->
+      <div class="chart-row-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Department Revenue Report</div>
+            <span style="font-size: 12px; color: var(--muted)"
+              >GROUP BY department</span
+            >
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Department</th>
+                <th>Appointments</th>
+                <th>Revenue (PKR)</th>
+                <th>Avg. Fee</th>
+                <th>Share</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cardiology</strong></td>
+                <td>98</td>
+                <td>Rs 480,000</td>
+                <td>Rs 4,898</td>
+                <td>
+                  <div
+                    style="
+                      font-size: 12px;
+                      font-weight: 700;
+                      color: var(--teal);
+                    "
+                  >
+                    20%
+                  </div>
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill"
+                      style="width: 20%; background: var(--teal)"
+                    ></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Orthopedics</strong></td>
+                <td>72</td>
+                <td>Rs 300,000</td>
+                <td>Rs 4,167</td>
+                <td>
+                  <div
+                    style="
+                      font-size: 12px;
+                      font-weight: 700;
+                      color: var(--blue);
+                    "
+                  >
+                    12.5%
+                  </div>
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill"
+                      style="width: 12.5%; background: var(--blue)"
+                    ></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>General Physician</strong></td>
+                <td>89</td>
+                <td>Rs 200,000</td>
+                <td>Rs 2,247</td>
+                <td>
+                  <div
+                    style="
+                      font-size: 12px;
+                      font-weight: 700;
+                      color: var(--gold);
+                    "
+                  >
+                    8.3%
+                  </div>
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill"
+                      style="width: 8.3%; background: var(--gold)"
+                    ></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Neurology</strong></td>
+                <td>44</td>
+                <td>Rs 160,000</td>
+                <td>Rs 3,636</td>
+                <td>
+                  <div
+                    style="font-size: 12px; font-weight: 700; color: #8b5cf6"
+                  >
+                    6.7%
+                  </div>
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill"
+                      style="width: 6.7%; background: #8b5cf6"
+                    ></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Pediatrics</strong></td>
+                <td>30</td>
+                <td>Rs 90,000</td>
+                <td>Rs 3,000</td>
+                <td>
+                  <div
+                    style="
+                      font-size: 12px;
+                      font-weight: 700;
+                      color: var(--green);
+                    "
+                  >
+                    3.8%
+                  </div>
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill"
+                      style="width: 3.8%; background: var(--green)"
+                    ></div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Patient Registrations — 2026</div>
+          </div>
+          <canvas id="patientChart" height="180"></canvas>
+        </div>
+      </div>
+
+      <!-- DB CONCEPTS DEMONSTRATED -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            Database Concepts Demonstrated in This Module
+          </div>
+          <span style="font-size: 12px; color: var(--muted)"
+            >DBMS Course Requirements ✓</span
+          >
+        </div>
+        <div class="concept-list">
+          <span class="concept-tag ct-teal">GROUP BY — Revenue by Dept.</span>
+          <span class="concept-tag ct-blue">SUM / AVG / COUNT Aggregates</span>
+          <span class="concept-tag ct-gold"
+            >Stored Procedure — monthly_revenue_report()</span
+          >
+          <span class="concept-tag ct-green">VIEW — patient_summary</span>
+          <span class="concept-tag ct-green">VIEW — room_occupancy</span>
+          <span class="concept-tag ct-teal"
+            >4-way JOIN — Patients × Appts × Doctors × Depts</span
+          >
+          <span class="concept-tag ct-red"
+            >TRIGGER — Auto-bill on discharge</span
+          >
+          <span class="concept-tag ct-red"
+            >TRIGGER — Room status update on admit</span
+          >
+          <span class="concept-tag ct-blue"
+            >ACID Transaction — Appointment booking</span
+          >
+          <span class="concept-tag ct-blue"
+            >ACID Transaction — Patient admission</span
+          >
+          <span class="concept-tag ct-gold"
+            >INDEX — patient_id, doctor_id, room_id FKs</span
+          >
+          <span class="concept-tag ct-teal"
+            >HAVING — Dept revenue > threshold</span
+          >
+          <span class="concept-tag ct-green"
+            >ORDER BY — Rankings & workload sorting</span
+          >
+          <span class="concept-tag ct-red"
+            >ENUM Constraints — Room / Bill / Appt status</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function setPeriod(btn) {
+        document
+          .querySelectorAll(".p-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+
+      // Revenue trend line chart
+      new Chart(document.getElementById("trendChart"), {
+        type: "line",
+        data: {
+          labels: ["Jan", "Feb", "Mar", "Apr", "May"],
+          datasets: [
+            {
+              label: "Cardiology",
+              data: [380, 420, 400, 450, 480],
+              borderColor: "#0d9488",
+              backgroundColor: "rgba(13,148,136,0.08)",
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5,
+            },
+            {
+              label: "Orthopedics",
+              data: [220, 240, 210, 280, 300],
+              borderColor: "#3b82f6",
+              backgroundColor: "rgba(59,130,246,0.05)",
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5,
+            },
+            {
+              label: "General",
+              data: [150, 180, 160, 190, 200],
+              borderColor: "#f59e0b",
+              backgroundColor: "rgba(245,158,11,0.05)",
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5,
+            },
+            {
+              label: "Neurology",
+              data: [100, 120, 130, 140, 160],
+              borderColor: "#8b5cf6",
+              tension: 0.4,
+              pointRadius: 5,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { font: { family: "DM Sans", size: 11 }, boxWidth: 10 },
+            },
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y: {
+              grid: { color: "#f8fafc" },
+              ticks: { callback: (v) => "Rs " + v + "K" },
+            },
+          },
+        },
+      });
+
+      // Dept donut
+      new Chart(document.getElementById("deptDonut"), {
+        type: "doughnut",
+        data: {
+          labels: [
+            "Cardiology",
+            "Ortho",
+            "General",
+            "Neurology",
+            "Pediatrics",
+            "Other",
+          ],
+          datasets: [
+            {
+              data: [480, 300, 200, 160, 90, 170],
+              backgroundColor: [
+                "#0d9488",
+                "#3b82f6",
+                "#f59e0b",
+                "#8b5cf6",
+                "#10b981",
+                "#94a3b8",
+              ],
+              borderWidth: 2,
+              borderColor: "white",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          cutout: "60%",
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: {
+                font: { family: "DM Sans", size: 10 },
+                boxWidth: 10,
+                padding: 8,
+              },
+            },
+          },
+        },
+      });
+
+      // Patient registrations bar
+      new Chart(document.getElementById("patientChart"), {
+        type: "bar",
+        data: {
+          labels: ["Jan", "Feb", "Mar", "Apr", "May"],
+          datasets: [
+            {
+              label: "New Registrations",
+              data: [87, 103, 95, 118, 124],
+              backgroundColor: "#0d9488",
+              borderRadius: 6,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false } },
+            y: { grid: { color: "#f8fafc" } },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

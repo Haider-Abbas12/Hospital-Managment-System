@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedCore HMS — Login</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/index.css" />
+  </head>
+  <body>
+    <div class="left-panel">
+      <div class="logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text">Med<span>Core</span> HMS</div>
+      </div>
+      <div class="hero-text">
+        <h1>Healthcare,<br /><em>Simplified</em><br />& Digitized.</h1>
+        <p>
+          A complete hospital management platform for patients, doctors, and
+          administrators — all in one unified system.
+        </p>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">DB Tables</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label">User Roles</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">ACID Safe</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="form-header">
+        <h2>Welcome Back</h2>
+        <p>Sign in to access your dashboard</p>
+      </div>
+
+      <div class="role-select">
+        <button class="role-btn active" onclick="setRole(this, 'patient')">
+          🧑‍⚕️ Patient
+        </button>
+        <button class="role-btn" onclick="setRole(this, 'doctor')">
+          👨‍⚕️ Doctor
+        </button>
+        <button class="role-btn" onclick="setRole(this, 'admin')">
+          🛡️ Admin
+        </button>
+      </div>
+
+      <form>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" value="" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" />
+        </div>
+        <div class="forgot"><a href="#">Forgot password?</a></div>
+        <button class="btn-login" type="button" onclick="handleLogin()">
+          Sign In →
+        </button>
+      </form>
+
+      <div class="divider">or</div>
+      <div class="register-link">
+        New patient? <a href="patient-register.html">Create an account</a>
+      </div>
+    </div>
+
+    <script>
+      function setRole(el, role) {
+        document
+          .querySelectorAll(".role-btn")
+          .forEach((b) => b.classList.remove("active"));
+        el.classList.add("active");
+      }
+      function handleLogin() {
+        const active = document
+          .querySelector(".role-btn.active")
+          .textContent.trim();
+        if (active.includes("Patient"))
+          window.location.href = "patient-dashboard.html";
+        else if (active.includes("Doctor"))
+          window.location.href = "doctor-dashboard.html";
+        else window.location.href = "admin-dashboard.html";
+      }
+    </script>
+  </body>
+</html>

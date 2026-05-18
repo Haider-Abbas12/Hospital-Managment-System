@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedCore HMS — Admin Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="../css/admin-dashboard.css" />
+  </head>
+  <body>
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text">Med<span>Core</span></div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar">A</div>
+        <div class="user-name">Admin — Mahrukh S.</div>
+        <div class="user-role">System Administrator</div>
+        <div class="user-badge">🛡️ Super Admin</div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Overview</div>
+        <a href="admin-dashboard.html" class="active"
+          ><span class="nav-icon">📊</span> Dashboard</a
+        >
+        <a href="admin-reports.html"
+          ><span class="nav-icon">📈</span> Analytics & Reports</a
+        >
+        <div class="nav-section">Management</div>
+        <a href="#"><span class="nav-icon">🧑‍⚕️</span> Patients</a>
+        <a href="#"><span class="nav-icon">👨‍⚕️</span> Doctors</a>
+        <a href="#"><span class="nav-icon">🏢</span> Departments</a>
+        <a href="#"><span class="nav-icon">🛏️</span> Rooms</a>
+        <a href="#"><span class="nav-icon">📅</span> Appointments</a>
+        <div class="nav-section">Finance</div>
+        <a href="#"><span class="nav-icon">🧾</span> Billing</a>
+        <a href="#"><span class="nav-icon">💳</span> Payments</a>
+        <div class="nav-section">System</div>
+        <a href="#"><span class="nav-icon">⚙️</span> Settings</a>
+      </nav>
+      <div class="sidebar-footer"><a href="index.html">⬅ Sign Out</a></div>
+    </div>
+
+    <div class="main">
+      <div class="topbar">
+        <div>
+          <h1>Admin Dashboard 🛡️</h1>
+          <p>Saturday, May 16, 2026 — Full hospital overview</p>
+        </div>
+        <div class="topbar-actions">
+          <a href="admin-reports.html" class="btn btn-outline">📈 Reports</a>
+          <button class="btn btn-gold">+ Admit Patient</button>
+          <button class="btn btn-primary">+ Add Doctor</button>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon s-teal">🧑‍⚕️</div>
+          <div class="stat-num">1,284</div>
+          <div class="stat-label">Total Patients</div>
+          <div class="stat-change up">↑ 24 this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon s-blue">👨‍⚕️</div>
+          <div class="stat-num">38</div>
+          <div class="stat-label">Active Doctors</div>
+          <div class="stat-change up">↑ 2 new hires</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon s-gold">🛏️</div>
+          <div class="stat-num">47</div>
+          <div class="stat-label">Occupied Rooms</div>
+          <div class="stat-change" style="color: var(--orange)">
+            78% occupancy
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon s-green">💰</div>
+          <div class="stat-num" style="font-size: 20px">Rs 2.4M</div>
+          <div class="stat-label">Revenue This Month</div>
+          <div class="stat-change up">↑ 12% vs last</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon s-red">🧾</div>
+          <div class="stat-num">19</div>
+          <div class="stat-label">Unpaid Bills</div>
+          <div class="stat-change down">↓ 3 cleared today</div>
+        </div>
+      </div>
+
+      <!-- CHARTS -->
+      <div class="charts-row">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Monthly Revenue by Department (PKR)</div>
+            <a
+              href="admin-reports.html"
+              style="
+                font-size: 13px;
+                color: var(--teal);
+                text-decoration: none;
+                font-weight: 600;
+              "
+              >Full report →</a
+            >
+          </div>
+          <canvas id="revenueChart" height="120"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Appointment Status</div>
+          </div>
+          <canvas id="statusChart" height="160"></canvas>
+          <div
+            style="
+              margin-top: 16px;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 13px;
+              "
+            >
+              <span style="color: var(--green)">● Completed</span
+              ><span style="font-weight: 700">214</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 13px;
+              "
+            >
+              <span style="color: var(--blue)">● Scheduled</span
+              ><span style="font-weight: 700">87</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 13px;
+              "
+            >
+              <span style="color: var(--red)">● Cancelled</span
+              ><span style="font-weight: 700">32</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- ROOM OCCUPANCY -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Room Occupancy Map</div>
+            <span style="font-size: 12px; color: var(--muted)"
+              >Wing A · 60 rooms</span
+            >
+          </div>
+          <div class="room-grid" id="roomGrid"></div>
+          <div class="room-legend">
+            <div class="legend-item">
+              <div class="legend-dot" style="background: #ef4444"></div>
+              Occupied
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background: #10b981"></div>
+              Available
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background: #f59e0b"></div>
+              Maintenance
+            </div>
+          </div>
+        </div>
+
+        <!-- DOCTOR WORKLOAD -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Doctor Workload Today</div>
+            <a
+              href="#"
+              style="
+                font-size: 13px;
+                color: var(--teal);
+                text-decoration: none;
+                font-weight: 600;
+              "
+              >All →</a
+            >
+          </div>
+          <div class="workload-item">
+            <div class="w-avatar">S</div>
+            <div>
+              <div class="w-name">Dr. Sara Khan</div>
+              <div class="w-dept">Cardiology</div>
+            </div>
+            <div class="w-bar-wrap">
+              <div
+                class="w-bar"
+                style="width: 80%; background: var(--teal)"
+              ></div>
+            </div>
+            <div class="w-count">8</div>
+          </div>
+          <div class="workload-item">
+            <div class="w-avatar">A</div>
+            <div>
+              <div class="w-name">Dr. Ahmed Raza</div>
+              <div class="w-dept">Orthopedics</div>
+            </div>
+            <div class="w-bar-wrap">
+              <div class="w-bar" style="width: 60%"></div>
+            </div>
+            <div class="w-count">6</div>
+          </div>
+          <div class="workload-item">
+            <div class="w-avatar">N</div>
+            <div>
+              <div class="w-name">Dr. Nida Fatima</div>
+              <div class="w-dept">General Physician</div>
+            </div>
+            <div class="w-bar-wrap">
+              <div class="w-bar" style="width: 100%"></div>
+            </div>
+            <div class="w-count">10</div>
+          </div>
+          <div class="workload-item">
+            <div class="w-avatar">M</div>
+            <div>
+              <div class="w-name">Dr. Malik Usman</div>
+              <div class="w-dept">Cardiology</div>
+            </div>
+            <div class="w-bar-wrap">
+              <div class="w-bar" style="width: 40%"></div>
+            </div>
+            <div class="w-count">4</div>
+          </div>
+          <div class="workload-item">
+            <div class="w-avatar">Z</div>
+            <div>
+              <div class="w-name">Dr. Zara Siddiqui</div>
+              <div class="w-dept">Neurology</div>
+            </div>
+            <div class="w-bar-wrap">
+              <div class="w-bar" style="width: 70%"></div>
+            </div>
+            <div class="w-count">7</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT PATIENTS TABLE -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Recent Patient Admissions</div>
+          <a
+            href="#"
+            style="
+              font-size: 13px;
+              color: var(--teal);
+              text-decoration: none;
+              font-weight: 600;
+            "
+            >View all →</a
+          >
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Room</th>
+              <th>Doctor</th>
+              <th>Department</th>
+              <th>Admitted</th>
+              <th>Bill Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>Muhammad Irfan</strong><br /><small
+                  style="color: var(--muted)"
+                  >PAT-055 · Male, 48</small
+                >
+              </td>
+              <td>Room 204</td>
+              <td>Dr. Sara Khan</td>
+              <td>Cardiology</td>
+              <td>May 13</td>
+              <td><span class="badge badge-red">Unpaid</span></td>
+              <td>
+                <button
+                  style="
+                    padding: 5px 12px;
+                    border: 2px solid var(--border);
+                    border-radius: 6px;
+                    font-size: 12px;
+                    cursor: pointer;
+                    font-family: &quot;DM Sans&quot;, sans-serif;
+                  "
+                >
+                  Discharge
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Rabia Khalid</strong><br /><small
+                  style="color: var(--muted)"
+                  >PAT-061 · Female, 34</small
+                >
+              </td>
+              <td>Room 211</td>
+              <td>Dr. Sara Khan</td>
+              <td>Cardiology</td>
+              <td>May 14</td>
+              <td><span class="badge badge-orange">Partial</span></td>
+              <td>
+                <button
+                  style="
+                    padding: 5px 12px;
+                    border: 2px solid var(--border);
+                    border-radius: 6px;
+                    font-size: 12px;
+                    cursor: pointer;
+                    font-family: &quot;DM Sans&quot;, sans-serif;
+                  "
+                >
+                  Discharge
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Ali Hassan</strong><br /><small
+                  style="color: var(--muted)"
+                  >PAT-018 · Male, 60</small
+                >
+              </td>
+              <td>Room 116</td>
+              <td>Dr. Ahmed Raza</td>
+              <td>Orthopedics</td>
+              <td>May 15</td>
+              <td><span class="badge badge-green">Paid</span></td>
+              <td>
+                <button
+                  style="
+                    padding: 5px 12px;
+                    border: 2px solid var(--border);
+                    border-radius: 6px;
+                    font-size: 12px;
+                    cursor: pointer;
+                    font-family: &quot;DM Sans&quot;, sans-serif;
+                  "
+                >
+                  Discharge
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Naila Siddiq</strong><br /><small
+                  style="color: var(--muted)"
+                  >PAT-072 · Female, 41</small
+                >
+              </td>
+              <td>Room 216</td>
+              <td>Dr. Sara Khan</td>
+              <td>Cardiology</td>
+              <td>May 15</td>
+              <td><span class="badge badge-red">Unpaid</span></td>
+              <td>
+                <button
+                  style="
+                    padding: 5px 12px;
+                    border: 2px solid var(--border);
+                    border-radius: 6px;
+                    font-size: 12px;
+                    cursor: pointer;
+                    font-family: &quot;DM Sans&quot;, sans-serif;
+                  "
+                >
+                  Discharge
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      // Revenue Chart
+      new Chart(document.getElementById("revenueChart"), {
+        type: "bar",
+        data: {
+          labels: [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
+          ],
+          datasets: [
+            {
+              label: "Cardiology",
+              data: [380, 420, 400, 450, 480, 0, 0, 0, 0, 0, 0, 0],
+              backgroundColor: "#0d9488",
+            },
+            {
+              label: "Orthopedics",
+              data: [220, 240, 210, 280, 300, 0, 0, 0, 0, 0, 0, 0],
+              backgroundColor: "#3b82f6",
+            },
+            {
+              label: "General",
+              data: [150, 180, 160, 190, 200, 0, 0, 0, 0, 0, 0, 0],
+              backgroundColor: "#f59e0b",
+            },
+            {
+              label: "Neurology",
+              data: [100, 120, 130, 140, 160, 0, 0, 0, 0, 0, 0, 0],
+              backgroundColor: "#8b5cf6",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { font: { family: "DM Sans", size: 11 }, boxWidth: 10 },
+            },
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y: {
+              grid: { color: "#f1f5f9" },
+              ticks: { callback: (v) => "Rs " + v + "K" },
+            },
+          },
+        },
+      });
+
+      // Donut Chart
+      new Chart(document.getElementById("statusChart"), {
+        type: "doughnut",
+        data: {
+          labels: ["Completed", "Scheduled", "Cancelled"],
+          datasets: [
+            {
+              data: [214, 87, 32],
+              backgroundColor: ["#10b981", "#3b82f6", "#ef4444"],
+              borderWidth: 0,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          cutout: "70%",
+          plugins: { legend: { display: false } },
+        },
+      });
+
+      // Room grid
+      const rooms = [];
+      for (let i = 201; i <= 260; i++) {
+        const r = Math.random();
+        rooms.push({
+          num: i,
+          status: r < 0.78 ? "occupied" : r < 0.9 ? "maintenance" : "available",
+        });
+      }
+      const grid = document.getElementById("roomGrid");
+      rooms.forEach((r) => {
+        const el = document.createElement("div");
+        el.className = `room-cell ${r.status}`;
+        el.innerHTML = `<div class="room-num">${r.num}</div><div>${r.status === "occupied" ? "🔴" : r.status === "available" ? "🟢" : "🟡"}</div>`;
+        el.title = `Room ${r.num} — ${r.status}`;
+        el.onclick = () =>
+          alert(
+            `Room ${r.num}: ${r.status.charAt(0).toUpperCase() + r.status.slice(1)}`,
+          );
+        grid.appendChild(el);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedCore HMS — Patient Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/patient-dashboard.css" />
+  </head>
+  <body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text">Med<span>Core</span></div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar">H</div>
+        <div class="user-name">Haider Abbas</div>
+        <div class="user-role">Patient · ID #PAT-027</div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Main</div>
+        <a href="patient-dashboard.html" class="active"
+          ><span class="nav-icon">📊</span> Dashboard</a
+        >
+        <a href="book-appointment.html"
+          ><span class="nav-icon">📅</span> Book Appointment</a
+        >
+        <a href="my-appointments.html"
+          ><span class="nav-icon">🗓️</span> My Appointments</a
+        >
+        <div class="nav-section">Health</div>
+        <a href="#"><span class="nav-icon">💊</span> Prescriptions</a>
+        <a href="#"><span class="nav-icon">📋</span> Medical Records</a>
+        <a href="#"><span class="nav-icon">🧾</span> Billing</a>
+        <div class="nav-section">Account</div>
+        <a href="#"><span class="nav-icon">👤</span> My Profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html">⬅ Sign Out</a>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+      <div class="topbar">
+        <div>
+          <h1>Good Morning, Haider 👋</h1>
+          <p>Here's your health overview for today.</p>
+        </div>
+        <a href="book-appointment.html" class="btn btn-primary"
+          >+ Book Appointment</a
+        >
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon teal">📅</div>
+          <div>
+            <div class="stat-num">3</div>
+            <div class="stat-label">Upcoming Appointments</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon gold">💊</div>
+          <div>
+            <div class="stat-num">5</div>
+            <div class="stat-label">Active Prescriptions</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">📋</div>
+          <div>
+            <div class="stat-num">12</div>
+            <div class="stat-label">Medical Records</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">🧾</div>
+          <div>
+            <div class="stat-num">1</div>
+            <div class="stat-label">Pending Bills</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="actions-grid">
+        <a href="book-appointment.html" class="action-card">
+          <div class="action-icon">🩺</div>
+          <div class="action-label">Book Appointment</div>
+        </a>
+        <a href="#" class="action-card">
+          <div class="action-icon">💊</div>
+          <div class="action-label">View Prescriptions</div>
+        </a>
+        <a href="#" class="action-card">
+          <div class="action-icon">🧾</div>
+          <div class="action-label">Pay Bill</div>
+        </a>
+      </div>
+
+      <div class="grid-2">
+        <!-- APPOINTMENTS TABLE -->
+        <div class="card">
+          <div class="card-title">Upcoming Appointments</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Dr. Sara Khan</strong><br />
+                  <small style="color: var(--muted)">Cardiologist</small>
+                </td>
+                <td>May 16, 2026</td>
+                <td><span class="badge badge-blue">Scheduled</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Dr. Ahmed Raza</strong><br />
+                  <small style="color: var(--muted)">Orthopedics</small>
+                </td>
+                <td>May 22, 2026</td>
+                <td><span class="badge badge-blue">Scheduled</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Dr. Nida Fatima</strong><br />
+                  <small style="color: var(--muted)">General Physician</small>
+                </td>
+                <td>May 8, 2026</td>
+                <td><span class="badge badge-green">Completed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PRESCRIPTIONS -->
+        <div class="card">
+          <div class="card-title">Active Prescriptions</div>
+          <div class="rx-item">
+            <div class="rx-dot"></div>
+            <div>
+              <div class="rx-name">Metformin 500mg</div>
+              <div class="rx-dose">2x daily · Issued by Dr. Nida · 30 days</div>
+            </div>
+          </div>
+          <div class="rx-item">
+            <div class="rx-dot"></div>
+            <div>
+              <div class="rx-name">Atorvastatin 10mg</div>
+              <div class="rx-dose">1x daily at night · Dr. Sara · 60 days</div>
+            </div>
+          </div>
+          <div class="rx-item">
+            <div class="rx-dot"></div>
+            <div>
+              <div class="rx-name">Aspirin 75mg</div>
+              <div class="rx-dose">1x daily with food · Dr. Sara · 90 days</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BILLING -->
+      <div class="card">
+        <div class="card-title">Recent Bills</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Bill ID</th>
+              <th>Description</th>
+              <th>Amount (PKR)</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#BILL-1042</td>
+              <td>Consultation — Dr. Nida Fatima</td>
+              <td>Rs. 2,500</td>
+              <td>May 8, 2026</td>
+              <td><span class="badge badge-red">Unpaid</span></td>
+            </tr>
+            <tr>
+              <td>#BILL-0981</td>
+              <td>Lab Tests + Medication</td>
+              <td>Rs. 6,800</td>
+              <td>Apr 20, 2026</td>
+              <td><span class="badge badge-green">Paid</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
